@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFind – Find Medicine Near You</title>
+    <meta name="description" content="Search medicines, compare pharmacy prices and check stock.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="MediFind home">
+            <span class="brand-icon">💊</span>
+            <span>Medi<span>Find</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="active" href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+            <a href="index.html#how-it-works"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="index.html#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+            <a href="update-stock.html"><i class="fa-solid fa-boxes-stacked"></i> Update Stock</a>
+            <a class="add-pharmacy-btn" href="add-pharmacy.html"><i class="fa-solid fa-plus"></i> Add Pharmacy</a>
+        </nav>
+    </div>
+</header>
+
+
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Sri Lanka's medicine finder</p>
+
+                <h1>
+                    Find the medicine you need,<br>
+                    <span>at the best price nearby.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Search across pharmacies, compare prices<br class="desktop-break">
+                    and see stock before you leave home.
+                </p>
+
+                <form class="search-form" action="search.html" method="get">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input
+                        type="text"
+                        name="q"
+                        maxlength="80"
+                        placeholder="Search medicine e.g. Paracetamol"
+                        aria-label="Medicine name"
+                    >
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <div class="hero-picture">
+                <img src="assets/hero-pharmacy.jpg" alt="Pharmacist helping a customer">
+            </div>
+        </section>
+
+        <section class="content-section how-section" id="how-it-works">
+            <div class="container">
+                <h2>How it works</h2>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-icon search-symbol">⌕</div>
+                        <div class="step-text">
+                            <h3><span>1</span> Search</h3>
+                            <p>Type a medicine name and<br> choose your city.</p>
+                        </div>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-icon compare-symbol">⚖</div>
+                        <div class="step-text">
+                            <h3><span>2</span> Compare</h3>
+                            <p>See prices and stock at every<br> pharmacy, cheapest first.</p>
+                        </div>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-icon visit-symbol">●</div>
+                        <div class="step-text">
+                            <h3><span>3</span> Visit</h3>
+                            <p>Reserve it for 2 hours, then collect<br> it from the pharmacy.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section why-section">
+            <div class="container">
+                <h2>Why MediFind is different</h2>
+                <div class="why-grid">
+                    <article><h3>Price comparison</h3><p>Every pharmacy side by side, with the cheapest in-stock option highlighted.</p></article>
+                    <article><h3>Reserve before you go</h3><p>Hold the medicine for 2 hours so it is not sold while you travel.</p></article>
+                    <article><h3>Pharmacy-confirmed stock</h3><p>Pharmacies update their own stock. Each result shows when it was last confirmed.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section pharmacies-section">
+            <div class="container">
+                <h2>Featured pharmacies</h2>
+
+                <div class="pharmacy-grid" id="featured-pharmacies">
+                    <!-- Pharmacy cards are added by JavaScript. -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>© 2026 MediFind. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
