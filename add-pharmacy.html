@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Add Pharmacy | MediFind</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #07999C;
+    --primary-dark: #057F82;
+    --light-bg: #CCF0F2;
+    --dark-text: #102F4B;
+    --border-color: #B5E5E7;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #F5FAFA;
+    color: var(--dark-text);
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 75px;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--dark-text);
+}
+
+.logo i {
+    color: var(--primary);
+    margin-right: 8px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links .active {
+    background: var(--primary);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 30px;
+}
+
+.nav-links .active:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #CCF0F2,
+        #E8FAFA
+    );
+
+    padding: 50px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    animation: fadeDown 0.8s ease;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--dark-text);
+    margin-bottom: 12px;
+}
+
+.hero-content h1 i {
+    color: var(--primary);
+    margin-right: 12px;
+}
+
+.hero-content p {
+    font-size: 15px;
+    color: #42606C;
+    line-height: 1.8;
+}
+
+.hero-icon {
+    font-size: 100px;
+    color: var(--primary);
+    opacity: 0.2;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.registration-card {
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    display: grid;
+
+    grid-template-columns: 1.7fr 1fr;
+
+    gap: 30px;
+
+    box-shadow: 0 8px 30px rgba(7,153,156,0.08);
+
+    animation: fadeUp 1s ease;
+}
+
+/* FORM SECTION */
+
+.form-section {
+    padding: 10px;
+}
+
+.form-section h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+    color: var(--dark-text);
+}
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+/* LABELS */
+
+label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--dark-text);
+}
+
+.required {
+    color: #E63946;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1.5px solid #D5E8E9;
+
+    border-radius: 11px;
+
+    outline: none;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    background: white;
+
+    color: var(--dark-text);
+
+    transition: 0.3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #81999E;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(7,153,156,0.12);
+
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* TERMS */
+
+.terms {
+
+    margin-top: 22px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    font-size: 12px;
+
+    color: #60777E;
+}
+
+.terms input {
+    width: 16px;
+    margin-top: 3px;
+    accent-color: var(--primary);
+}
+
+/* SUBMIT BUTTON */
+
+.submit-btn {
+
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 25px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        120deg,
+        #07999C,
+        #057F82
+    );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    font-family: 'Poppins', sans-serif;
+
+    transition: 0.3s;
+
+    box-shadow: 0 5px 15px rgba(7,153,156,0.2);
+}
+
+.submit-btn:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(7,153,156,0.3);
+
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+.submit-btn i {
+    margin-right: 10px;
+}
+
+/* RIGHT INFORMATION PANEL */
+
+.info-panel {
+
+    background: linear-gradient(
+        160deg,
+        #CCF0F2,
+        #E8FAFA
+    );
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.pharmacy-icon {
+
+    font-size: 110px;
+
+    color: var(--primary);
+
+    margin-bottom: 25px;
+
+    animation: float 3s ease-in-out infinite;
+
+}
+
+.info-panel h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 25px;
+
+    color: var(--dark-text);
+
+}
+
+/* BENEFITS */
+
+.benefit {
+
+    display: flex;
+
+    align-items: center;
+
+    text-align: left;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+    transition: 0.3s;
+
+}
+
+.benefit:hover {
+    transform: translateX(6px);
+}
+
+.benefit-icon {
+
+    min-width: 48px;
+
+    height: 48px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: var(--primary);
+
+    font-size: 19px;
+
+    box-shadow: 0 4px 12px rgba(7,153,156,0.08);
+
+}
+
+.benefit p {
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: var(--dark-text);
+
+    line-height: 1.6;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    text-align: center;
+
+    padding: 25px;
+
+    color: #71888E;
+
+    font-size: 12px;
+
+    background: white;
+
+    margin-top: 40px;
+
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+
+    .registration-card {
+        grid-template-columns: 1fr;
+    }
+
+    .info-panel {
+        min-height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+
+        padding: 18px;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+    }
+
+    .nav-links {
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 40px 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 25px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .registration-card {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+<!-- SHARED WEBSITE HEADER -->
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="MediFind home">
+            <span class="brand-icon">💊</span>
+            <span>Medi<span>Find</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+            <a href="index.html#how-it-works"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="index.html#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+            <a href="update-stock.html"><i class="fa-solid fa-boxes-stacked"></i> Update Stock</a>
+            <a class="add-pharmacy-btn active" href="add-pharmacy.html"><i class="fa-solid fa-plus"></i> Add Pharmacy</a>
+        </nav>
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            <i class="fas fa-plus-circle"></i>
+            Add Pharmacy
+        </h1>
+
+        <p>
+            Register your pharmacy with MediFind and help more
+            people find medicines easily.
+        </p>
+
+    </div>
+
+    <div class="hero-icon">
+
+        <i class="fas fa-capsules"></i>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTAINER -->
+
+<div class="container">
+
+    <div class="registration-card">
+
+
+        <!-- PHARMACY REGISTRATION FORM -->
+
+        <div class="form-section">
+
+            <h2>
+                <i class="fas fa-store" style="color:#07999C;"></i>
+                Pharmacy Registration
+            </h2>
+
+            <form id="pharmacyForm">
+
+                <div class="form-grid">
+
+
+                    <div class="input-group full-width">
+
+                        <label>
+                            Pharmacy Name <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name" placeholder="Enter pharmacy name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group full-width">
+
+                        <label>
+                            Owner Name <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="owner" placeholder="Enter owner name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Email Address <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email" placeholder="you@pharmacy.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Contact Number <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="phone" placeholder="07X XXX XXXX"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group full-width">
+
+                        <label>
+                            Pharmacy Address <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            name="address" placeholder="Enter complete pharmacy address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            City <span class="required">*</span>
+                        </label>
+
+                        <select name="city" required>
+
+                            <option value="">Select City</option>
+
+                            <option>Colombo</option>
+                            <option>Vavuniya</option>
+                            <option>Jaffna</option>
+                            <option>Kandy</option>
+                            <option>Gampaha</option>
+                            <option>Kurunegala</option>
+                            <option>Anuradhapura</option>
+                            <option>Trincomalee</option>
+                            <option>Batticaloa</option>
+                            <option>Galle</option>
+                            <option>Matara</option>
+                            <option>Badulla</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Registration Number <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="reg_no" placeholder="Enter registration number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Opening Hours <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="hours" placeholder="8.00 AM - 9.00 PM"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Pharmacy Logo
+                        </label>
+
+                        <input
+                            type="file"
+                            accept="image/*"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- TERMS -->
+
+                <div class="terms">
+
+                    <input type="checkbox" required>
+
+                    <span>
+                        I confirm that the information provided is correct
+                        and agree to the MediFind terms and conditions.
+                    </span>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fas fa-paper-plane"></i>
+
+                    Submit Pharmacy Registration
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT INFORMATION PANEL -->
+
+        <div class="info-panel">
+
+            <div class="pharmacy-icon">
+
+                <i class="fas fa-clinic-medical"></i>
+
+            </div>
+
+
+            <h2>
+                Why Add Your Pharmacy?
+            </h2>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fas fa-users"></i>
+
+                </div>
+
+                <p>
+                    Reach more customers across Sri Lanka
+                </p>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fas fa-pills"></i>
+
+                </div>
+
+                <p>
+                    Show your medicine availability and prices
+                </p>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                </div>
+
+                <p>
+                    Build trust with MediFind users
+                </p>
+
+            </div>
+
+
+            <div class="benefit">
+
+                <div class="benefit-icon">
+
+                    <i class="fas fa-chart-line"></i>
+
+                </div>
+
+                <p>
+                    Grow your pharmacy business online
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 MediFind. All Rights Reserved.
+
+    <br>
+
+    Making medicine search easier.
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("pharmacyForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+
+    try {
+        const response = await fetch("api/add-pharmacy.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+
+        alert(
+            "Your pharmacy registration has been submitted successfully! Waiting for admin approval. After approval you will get a pharmacy PIN to update your stock and prices."
+        );
+        form.reset();
+    } catch (error) {
+        alert("Could not submit: " + error.message);
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>
