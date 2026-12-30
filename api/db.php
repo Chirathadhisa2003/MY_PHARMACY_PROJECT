@@ -1,7 +1,26 @@
 <?php
-// Database connection. XAMPP defaults: user "root", empty password.
+// Database connection.
+// Vercel: reads the Environment Variables. Local XAMPP: uses root with empty password.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$db = new mysqli("localhost", "root", "", "medifind");
+
+$host = getenv("DB_HOST") ?: "localhost";
+$user = getenv("DB_USER") ?: "root";
+$pass = getenv("DB_PASS") ?: "";
+$name = getenv("DB_NAME") ?: "medifind";
+$port = (int) (getenv("DB_PORT") ?: 3306);
+
+$db = mysqli_init();
+$flags = 0;
+if ($host !== "localhost") {
+    // Online databases (TiDB Cloud) need a secure SSL connection.
+    $ca = null;
+    foreach (["/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/certs/ca-certificates.crt"] as $file) {
+        if (is_file($file)) { $ca = $file; break; }
+    }
+    $db->ssl_set(null, null, $ca, null, null);
+    $flags = MYSQLI_CLIENT_SSL;
+}
+$db->real_connect($host, $user, $pass, $name, $port, null, $flags);
 $db->set_charset("utf8mb4");
 $db->query("SET time_zone = '+00:00'");
 
