@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Stock – MediFind</title>
+    <meta name="description" content="Search medicine by name, city and stock, and compare pharmacy prices.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="MediFind home">
+            <span class="brand-icon">💊</span>
+            <span>Medi<span>Find</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+            <a href="index.html#how-it-works"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="index.html#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+            <a class="active" href="update-stock.html"><i class="fa-solid fa-boxes-stacked"></i> Update Stock</a>
+            <a class="add-pharmacy-btn" href="add-pharmacy.html"><i class="fa-solid fa-plus"></i> Add Pharmacy</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section class="search-hero"><div class="container">
+  <p class="eyebrow">For pharmacies</p>
+  <h1>Update your stock and prices</h1>
+  <p>Customers see the time of your last update, so keep it current.</p>
+</div></section>
+
+<section class="search-content"><div class="container">
+  <form class="medicine-filters" id="loginForm">
+    <select id="pharmacySelect" aria-label="Pharmacy"></select>
+    <input type="password" id="pin" placeholder="Pharmacy PIN" aria-label="PIN" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="table-small" id="loginMsg"></p>
+
+  <div id="panel" hidden>
+    <article class="medicine-result-card">
+      <h2 id="panelTitle"></h2>
+      <p class="medicine-description">Change the price or quantity, then press Save. Each saved row gets a new "last updated" time.</p>
+      <div class="table-container"><table>
+        <thead><tr><th>Medicine</th><th>Price (Rs.)</th><th>Quantity</th><th>Last updated</th><th></th></tr></thead>
+        <tbody id="stockRows"></tbody>
+      </table></div>
+    </article>
+
+    <article class="medicine-result-card">
+      <h2>Active reservations</h2>
+      <p class="medicine-description">Mark "Collected" when the customer buys it (stock is reduced). "Cancel" releases the hold. Unclaimed holds expire after 2 hours.</p>
+      <div class="table-container"><table>
+        <thead><tr><th>Code</th><th>Customer</th><th>Medicine</th><th>Qty</th><th>Expires</th><th></th></tr></thead>
+        <tbody id="reservationRows"></tbody>
+      </table></div>
+    </article>
+  </div>
+</div></section>
+</main>
+    <footer id="contact">
+        <p>© 2026 MediFind. All Rights Reserved.</p>
+    </footer>
+
+<script src="api/data.php"></script>
+<script src="js/app.js"></script>
+<script src="js/stock.js"></script>
+</body>
+</html>
