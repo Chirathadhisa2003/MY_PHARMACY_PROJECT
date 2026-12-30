@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy – MediFind</title>
+    <meta name="description" content="Search medicine by name, city and stock, and compare pharmacy prices.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="MediFind home">
+            <span class="brand-icon">💊</span>
+            <span>Medi<span>Find</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+            <a href="index.html#how-it-works"><i class="fa-solid fa-circle-info"></i> About</a>
+            <a href="index.html#contact"><i class="fa-solid fa-phone"></i> Contact</a>
+            <a class="active" href="update-stock.html"><i class="fa-solid fa-boxes-stacked"></i> Update Stock</a>
+            <a class="add-pharmacy-btn" href="add-pharmacy.html"><i class="fa-solid fa-plus"></i> Add Pharmacy</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section class="search-hero"><div class="container">
+  <p class="eyebrow">Pharmacy</p><h1 id="pName">Pharmacy</h1><p id="pInfo"></p>
+</div></section>
+<section class="search-content"><div class="container">
+  <article class="medicine-result-card"><h2>Medicines available</h2>
+  <div class="table-container"><table>
+    <thead><tr><th>Medicine</th><th>Price</th><th>Stock</th></tr></thead>
+    <tbody id="pRows"></tbody></table></div></article>
+</div></section>
+</main>
+    <footer id="contact">
+        <p>© 2026 MediFind. All Rights Reserved.</p>
+    </footer>
+
+<script src="api/data.php"></script>
+<script src="js/app.js"></script>
+<script>
+const ph = pharmacy(params.get("id"));
+if (!ph) {
+    document.getElementById("pName").textContent = "Pharmacy not found";
+} else {
+    document.getElementById("pName").textContent = ph.name;
+    document.getElementById("pInfo").textContent = ph.address + ", " + ph.city + " · " + ph.hours + " · " + ph.phone;
+    document.getElementById("pRows").innerHTML = getInventory().filter(function (i) { return i.p === ph.id; }).map(function (i) {
+        return "<tr><td>" + esc(medicine(i.m).name) + " " + esc(medicine(i.m).strength) + "</td><td class=\"price\">" + rs(i.price) +
+            "</td><td>" + stockBadge(i.available) + '<div class="table-small">' + freshnessBadge(i.updated) + "</div></td></tr>";
+    }).join("");
+}
+</script>
+</body>
+</html>
